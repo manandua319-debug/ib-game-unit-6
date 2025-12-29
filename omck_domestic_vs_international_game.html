@@ -1,0 +1,219 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OMCK Globalization: Domestic vs International</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;padding:24px;background:#0b1e2d;color:#eaf2ff}
+    .card{max-width:920px;margin:0 auto;background:#102a3f;border:1px solid #1d425f;border-radius:16px;padding:18px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+    h1{margin:0 0 10px;font-size:26px}
+    .meta{opacity:.8;font-size:13px;margin-bottom:14px}
+    .text{line-height:1.55;font-size:16px;white-space:pre-wrap}
+    .choices{display:grid;gap:10px;margin-top:16px}
+    button{width:100%;padding:12px;border-radius:12px;border:1px solid #2b5c83;background:#163a55;color:#eaf2ff;font-size:15px;cursor:pointer;text-align:left}
+    button:hover{background:#1b4768}
+    .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .pill{border:1px solid #2b5c83;background:#0f2a40;padding:8px 10px;border-radius:999px;cursor:pointer;font-size:13px;opacity:.9}
+    .pill:hover{background:#143850}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>OMCK: Domestic vs International (Globalization Choice Game)</h1>
+    <div class="meta" id="meta"></div>
+    <div class="text" id="story"></div>
+    <div class="choices" id="choices"></div>
+    <div class="row">
+      <div class="pill" id="backBtn">⬅ Back</div>
+      <div class="pill" id="restartBtn">↻ Restart</div>
+      <div class="pill" id="copyBtn">⧉ Copy text</div>
+    </div>
+  </div>
+
+<script>
+  // Script matches storyboard.pdf (OMCK domestic vs international branching).
+  const nodes = {
+    start: {
+      title: "Story Pt 1: Creation of Company (OMCK)",
+      text:
+`You are the new CEO of OMCK, an electronics company headquartered in the United States.
+OMCK makes wireless earbuds, chargers, and smart-home devices. Demand is increasing,
+but so are your costs: U.S. labor is expensive, parts are delayed, and competitors have lower prices.
+
+Your board tells you OMCK must choose a strategy that will determine whether the company becomes a global superpower or stays a strong but limited domestic brand.
+
+Choose Your Path:`,
+      choices: [
+        { label: "A. Collaborate with a global company", next: "A2" },
+        { label: "B. Stay with domestic companies", next: "B2" }
+      ]
+    },
+
+    A2: {
+      title: "Story Pt 2 (A): Productivity + Globalization",
+      text:
+`OMCK signs a contract with a major manufacturing partner in Vietnam and gets key parts from South Korea and Taiwan.
+With global suppliers, OMCK can produce at higher volume, reduce per-unit costs, and ship products worldwide.
+You expand into the EU and Southeast Asia, and revenue goes up.
+
+Productivity rises because OMCK is now using global specialization: different countries handle what they do best
+(chips, assembly, logistics) so output increases and prices drop for consumers.
+OMCK’s influence grows too: your contracts expand and even push governments to compete for your investment.`,
+      choices: [
+        { label: "Next →", next: "A3" }
+      ]
+    },
+
+    B2: {
+      title: "Story Pt 2 (B): Productivity (without Globalization)",
+      text:
+`OMCK decides to keep production in the United States and source components mainly from domestic suppliers.
+To stay competitive, you invest heavily in automation and advanced manufacturing equipment.
+Output per worker rises, quality control improves, and OMCK builds a “Made in USA” reputation.
+
+But costs remain high. Your products are more expensive than global competitors, and you can’t scale as fast.
+OMCK stays afloat but struggles to dominate markets.`,
+      choices: [
+        { label: "Next →", next: "B3" }
+      ]
+    },
+
+    A3: {
+      title: "Story Pt 3 (A): Issues + Costs of Globalization",
+      text:
+`Global expansion creates new risks.
+A sudden shipping disruption delays inventory.
+A trade policy change raises import costs.
+Then a report claims one subcontractor factory has unsafe conditions and excessive overtime.
+Social media pressure grows and retailers threaten to drop OMCK.
+
+Next Choice:`,
+      choices: [
+        { label: "A1. Fix the supply chain + labor issues (pay more, investigate factories, various suppliers)", next: "A1_end" },
+        { label: "A2. Ignore the criticism (save money now, gamble on reputation later)", next: "A2_end" }
+      ]
+    },
+
+    B3: {
+      title: "Story Pt 3 (B): Issues + Costs of Staying Domestic",
+      text:
+`OMCK’s high costs make it hard to match global competitors’ prices. Market share drops.
+Your board proposes layoffs, price increases, or cutting warranty support to stay profitable.
+Local workers and customers feel the impact directly.
+
+Next Choice:`,
+      choices: [
+        { label: "B1. Stay premium + local (lean into quality, ethical branding, higher prices)", next: "B1_end" },
+        { label: "B2. Cut costs aggressively (reduce staff/benefits, lower durability, risk trust)", next: "B2_end" }
+      ]
+    },
+
+    A1_end: {
+      title: "Story Pt 4 (A1 Ending): Responsible Global OMCK (balanced globalization)",
+      text:
+`OMCK launches strict factory investigations, raises standards, and spreads sourcing across multiple countries to reduce disruption risk.
+Costs rise slightly, but stability improves.
+Consumers trust OMCK more, and governments treat OMCK like a serious global player.
+
+Outcome: higher long-term profit + safer working conditions + stronger global influence.`,
+      choices: [
+        { label: "Play again →", next: "start" }
+      ]
+    },
+
+    A2_end: {
+      title: "Story Pt 4 (A2 Ending): Global OMCK backlash (unchecked globalization)",
+      text:
+`OMCK keeps costs low short-term, but the scandal grows.
+A major retailer pauses orders. Regulators investigate.
+Brand trust collapses and sales fall, showing how global scale can increase damage when corporate choices hurt workers.
+
+Outcome: temporary gain → long-term reputation and revenue loss.`,
+      choices: [
+        { label: "Play again →", next: "start" }
+      ]
+    },
+
+    B1_end: {
+      title: "Story Pt 4 (B1 Ending): Local-first OMCK (ethical but limited power)",
+      text:
+`OMCK stays domestic and wins loyal customers who value local jobs and reliability.
+But growth is capped.
+You survive as a respected brand, not a global giant, because your costs limit mass expansion.
+
+Outcome: strong local impact + stable reputation + limited global reach.`,
+      choices: [
+        { label: "Play again →", next: "start" }
+      ]
+    },
+
+    B2_end: {
+      title: "Story Pt 4 (B2 Ending): Domestic cost-cut spiral",
+      text:
+`OMCK cuts too deeply: quality drops, returns rise, and customer trust falls.
+Even without globalization, economic decisions still create winners and losers, often hitting workers and consumers first.
+
+Outcome: short-term savings → long-term brand damage.`,
+      choices: [
+        { label: "Play again →", next: "start" }
+      ]
+    }
+  };
+
+  let current = "start";
+  const historyStack = [];
+
+  function setNode(nextId, pushHistory=true){
+    if(pushHistory) historyStack.push(current);
+    current = nextId;
+    render();
+  }
+
+  function render(){
+    const n = nodes[current];
+    document.getElementById("meta").textContent = n.title;
+    document.getElementById("story").textContent = n.text;
+
+    const choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+    (n.choices || []).forEach(c => {
+      const b = document.createElement("button");
+      b.textContent = c.label;
+      b.onclick = () => setNode(c.next, true);
+      choicesDiv.appendChild(b);
+    });
+
+    document.getElementById("backBtn").style.opacity = historyStack.length ? "1" : ".45";
+    document.getElementById("backBtn").style.pointerEvents = historyStack.length ? "auto" : "none";
+  }
+
+  document.getElementById("backBtn").onclick = () => {
+    if(!historyStack.length) return;
+    current = historyStack.pop();
+    render();
+  };
+
+  document.getElementById("restartBtn").onclick = () => {
+    historyStack.length = 0;
+    current = "start";
+    render();
+  };
+
+  document.getElementById("copyBtn").onclick = async () => {
+    const n = nodes[current];
+    const toCopy = `${n.title}\n\n${n.text}`;
+    try{
+      await navigator.clipboard.writeText(toCopy);
+      alert("Copied!");
+    }catch(e){
+      alert("Copy failed. You can manually select and copy.");
+    }
+  };
+
+  render();
+</script>
+</body>
+</html>
